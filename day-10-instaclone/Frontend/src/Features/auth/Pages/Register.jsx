@@ -16,7 +16,7 @@ const Register = () => {
        password
      },{withCredentials: true})
      console.log(response.data)
-
+        e.target.reset()
   }
 
   return (

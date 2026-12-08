@@ -30,6 +30,10 @@ main{
         font-size: 20px;
         font-weight: 550;
         cursor: pointer;
+        transition: all 0.3s ease-in-out;
+    }
+    button:active{
+        transform: scale(0.9)
     }
     .toggleauthform{
         color: rgba(215, 61, 61, 0.97);

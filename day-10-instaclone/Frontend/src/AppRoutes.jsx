@@ -9,6 +9,7 @@ const AppRoutes = () => {
       <Routes>
         <Route path='/login' element={<Login/>} />
         <Route path='/register' element={<Register/>} />
+        <Route path='/' element={<h1>hello brother</h1>}/>
       </Routes>
     </>
   )

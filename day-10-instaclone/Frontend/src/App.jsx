@@ -1,10 +1,13 @@
 import AppRoutes from "./AppRoutes"
+import { Authprovider } from "./Features/auth/Auth.context"
 import "./style.scss"
 
 const App = () => {
   return (
     <>
-      <AppRoutes />
+      <Authprovider>
+        <AppRoutes />
+      </Authprovider>
     </>
   )
 }

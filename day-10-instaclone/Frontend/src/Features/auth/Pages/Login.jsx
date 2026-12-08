@@ -1,28 +1,40 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import "../style/form.scss"
+import { useAuth } from "../hooks/useAuth"
 import { useState } from "react"
-import axios from "axios"
+
 
 const Login = () => {
+
+  const {user, loading, handleLogin} = useAuth()
+
   const [username, setusername] = useState("")
   const [password, setpassword] = useState("")
+  const navigate = useNavigate()
 
-  async function handleLogin(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
 
-    const response = await axios.post("http://localhost:3000/api/auth/login",{
-      username,
-      password
-    },{withCredentials: true})
-    console.log(response.data)
+    await handleLogin(username, password)
+
+    navigate("/")
+
     
+  }
+
+  if(loading){
+    return(
+      <main>
+        <h1>Loading...</h1>
+      </main>
+    )
   }
   return (
     <>
       <main>
         <div className="form-container">
           <h1>Login</h1>
-          <form onSubmit={handleLogin} >
+          <form onSubmit={handleSubmit} >
             <input onInput={(e)=>{setusername(e.target.value)}}
             type="text" 
             name='username' 
@@ -33,7 +45,7 @@ const Login = () => {
             placeholder='Enter Password' />
             <button type='submit'>Login</button>
           </form>
-          <p>Don't have an account? <Link className="toggleauthform" to="/register">Register</Link> </p>
+          <p>Don't have an account? <Link className="toggleauthform" to="/register">Create account</Link> </p>
         </div>
       </main>
 

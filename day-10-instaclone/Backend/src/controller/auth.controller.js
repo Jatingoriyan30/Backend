@@ -49,7 +49,7 @@ async function loginController(req, res) {
 
     const user = await userModel.findOne({
         $or: [{ username: username }, { email: email }]
-    })
+    }).select("+password")
 
     if (!user) {
         return res.status(404).json({
@@ -84,5 +84,16 @@ async function loginController(req, res) {
 
 }
 
-module.exports = {registerController, loginController}
+async function getUserDetail(req, res) {
+    const userId = req.user.id
+
+    const userdetail = await userModel.findById(userId)
+
+    res.status(200).json({
+        message: "user detail fetch successfully",
+        userdetail
+    })
+}
+
+module.exports = {registerController, loginController, getUserDetail}
 
