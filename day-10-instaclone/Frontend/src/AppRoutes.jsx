@@ -2,6 +2,8 @@ import React from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Login from './Features/auth/Pages/Login'
 import Register from './Features/auth/Pages/Register'
+import Feed from './Features/post/pages/Feed'
+import Createpost from './Features/post/pages/Createpost'
 
 const AppRoutes = () => {
   return (
@@ -9,7 +11,8 @@ const AppRoutes = () => {
       <Routes>
         <Route path='/login' element={<Login/>} />
         <Route path='/register' element={<Register/>} />
-        <Route path='/' element={<h1>hello brother</h1>}/>
+        <Route path='/' element={<Feed/>}/>
+        <Route path='/createpost' element={<Createpost/>} />
       </Routes>
     </>
   )
