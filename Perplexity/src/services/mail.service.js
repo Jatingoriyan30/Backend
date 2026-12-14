@@ -16,6 +16,7 @@ transporter.verify()
     .catch((err) => { console.error("Email transporter verification failed", err) })
 
 export async function sendEmail({to, subject, html, text}) {
+   
     const mailOption = {
         from: process.env.GOOGLE_USER,
         to,
@@ -23,7 +24,6 @@ export async function sendEmail({to, subject, html, text}) {
         html,
         text
     }
-
     const details = await transporter.sendMail(mailOption)
 
     console.log('Email sent:', details);
