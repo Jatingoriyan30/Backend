@@ -1,0 +1,313 @@
+.mainContainer {
+    min-height: 100vh;
+    height: auto;
+    padding: 20px;
+    width: 100%;
+    background: #080808;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+
+}
+
+.sectionContainer {
+    background: #111;
+    width: 100%;
+    max-width: 73rem;
+    min-height: 580px;
+    border-radius: 25px;
+    border: 1px solid #303030;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+}
+
+.leftSection {
+    padding: 40px;
+    background: radial-gradient(circle at top left,
+            #2c2c2c,
+            #171717 55%,
+            #0d0d0d);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .brand {
+        all: unset;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+
+        .brandLogo {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
+            background: #fff;
+            color: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+
+
+        }
+
+        h2 {
+            font-size: 20px;
+            color: #fff;
+
+        }
+    }
+
+    .heroContent {
+        max-width: 450px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+
+        .heroSubtitle {
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            letter-spacing: 0.3em;
+            color: #a1a1aa;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 500;
+            line-height: 1.25;
+            max-width: 28rem;
+        }
+    }
+
+    .leftFooter {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        color: #71717a;
+    }
+
+
+}
+
+.rightSection {
+
+    padding: 1.75rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+
+    .brand {
+        all: unset;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        display: none;
+        cursor: pointer;
+
+
+        .brandLogo {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
+            background: #fff;
+            color: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+
+
+        }
+    }
+
+
+
+    .formHeader {
+        h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+
+        }
+
+        p {
+            color: #999;
+            font-size: 16px;
+        }
+
+    }
+
+    .registerForm {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+
+        .formGroup {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            label {
+                font-size: 16px;
+                color: #ddd;
+
+            }
+
+            input {
+                width: 100%;
+
+                padding: 17px 15px;
+                background: #1b1b1b;
+                border: 1px solid #353535;
+                border-radius: 15px;
+                outline: none;
+                color: #fff;
+                font-size: 17px;
+                transition: 0.3s;
+
+                &::placeholder {
+                    color: #606060;
+                }
+
+                &:focus {
+                    border-color: #aaa;
+                }
+            }
+        }
+    }
+
+    button {
+        padding-block: 17px;
+        border: none;
+        border-radius: 15px;
+        background: #fffafaf5;
+        color: #111;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+            background: #ddd;
+
+        }
+
+
+    }
+
+    .loginText {
+        text-align: center;
+        color: #999;
+        font-size: 14px;
+
+        a {
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: #ddd;
+            }
+
+        }
+
+
+
+    }
+}
+
+@media (max-width: 1080px) {
+    .mainContainer {
+        .sectionContainer {
+            grid-template-columns: 1fr;
+            max-width: 550px;
+            min-height: auto;
+        }
+
+        .leftSection {
+            display: none;
+        }
+
+        .rightSection {
+            padding: 3rem 4.5rem;
+
+            .brand {
+                display: flex;
+            }
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .mainContainer {
+        padding: 18px;
+
+        .sectionContainer {
+            grid-template-columns: 1fr;
+            max-width: 340px;
+            min-height: auto;
+        }
+
+        .leftSection {
+            display: none;
+        }
+
+        .rightSection {
+            padding: 1rem 2rem;
+
+            .brand {
+                display: flex;
+            }
+
+            .formHeader {
+                h1 {
+                    font-size: 25px;
+                    margin-bottom: 8pxpx;
+
+                }
+
+                p {
+                    color: #999;
+                    font-size: 10px;
+                }
+            }
+
+            .registerForm {
+                gap: 18px;
+
+                .formGroup {
+                    gap: 5px;
+
+                    label {
+                        font-size: 12px;
+                    }
+
+                    input {
+                        padding: 12px 10px;
+                        font-size: 13px;
+                    }
+                }
+            }
+
+            button {
+                padding: 12px 10px;
+                font-size: 13px;
+            }
+        }
+
+        .loginText {
+            font-size: 11px;
+        }
+
+    }
+
+}

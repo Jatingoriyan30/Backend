@@ -23,6 +23,12 @@ const Register = () => {
                     </section>
 
                     <section className={style.rightSection}>
+
+                         <Link to="/" className={style.brand}>
+                            <div className={style.brandLogo}>P</div>
+                            <h2>Perplixity</h2>
+                        </Link>
+
                         <div className={style.formHeader}>
                             <h1>Create account</h1>
                             <p>Join and start asking better question.</p>
@@ -34,6 +40,7 @@ const Register = () => {
                                 <input type="text"
                                     id="username"
                                     placeholder="your username"
+                                    required
                                 />
                             </div>
 
@@ -42,6 +49,7 @@ const Register = () => {
                                 <input type="email"
                                     id="email"
                                     placeholder="Enter your email"
+                                    required
                                 />
                             </div>
 
@@ -50,6 +58,9 @@ const Register = () => {
                                 <input type="password"
                                     id="password"
                                     placeholder="At least 6 character"
+                                    minLength={6}
+                                    required
+
                                 />
                             </div>
 
