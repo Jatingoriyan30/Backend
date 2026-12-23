@@ -1,8 +1,29 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import style from "../styles/Login.module.scss"
+import { useAuth } from '../hook/useAuth'
 
 const Login = () => {
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
+
+    const navigate = useNavigate()
+
+    const {handleLogin} = useAuth()
+
+    const submitForm = async (e)=>{
+        e.preventDefault()
+
+        const payload = {
+            email,
+            password
+        }
+        await handleLogin(payload)
+
+        navigate("/")
+
+
+    }
   return (
    <>
        <div className={style.mainContainer}>
@@ -47,18 +68,20 @@ const Login = () => {
                         <p>Sign in to continue your research.</p>
                     </div>
 
-                    <form className={style.loginForm}>
+                    <form className={style.loginForm} onSubmit={submitForm}>
 
                         <div className={style.formGroup}>
-                            <label htmlFor="username">
-                                Username
+                            <label htmlFor="email">
+                                Email
                             </label>
 
                             <input
-                                type="text"
-                                id="username"
-                                placeholder="your_username"
+                                type="email"
+                                id="email"
+                                placeholder="Enter your email"
                                 required
+                                onChange={(e) => setEmail(e.target.value)}
+
                             />
                         </div>
 
@@ -73,11 +96,12 @@ const Login = () => {
                                 placeholder="At least 6 character"
                                 required
                                 minLength={6}
+                                onChange={(e) => setPassword(e.target.value)}
                             />
                         </div>
 
                         <button type="submit">
-                            Sign in
+                            Login
                         </button>
 
                     </form>
