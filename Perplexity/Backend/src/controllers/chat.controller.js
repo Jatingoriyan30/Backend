@@ -9,15 +9,26 @@ export async function sendMessage(req, res) {
     let chat = null;
     let title = null;
 
-    if (!chatId) {
-        title = await generateChatTitle(message)
+   if (chatId) {
+    chat = await chatModel.findOne({
+        _id: chatId,
+        user: req.user.id
+    });
 
-        chat = await chatModel.create({
-            user: req.user.id,
-            title: title
-        })
-
+    if (!chat) {
+        return res.status(404).json({
+            message: "Chat not found"
+        });
     }
+
+} else {
+    title = await generateChatTitle(message);
+
+    chat = await chatModel.create({
+        user: req.user.id,
+        title
+    });
+}
 
     const currentChatId = chatId || chat._id
 

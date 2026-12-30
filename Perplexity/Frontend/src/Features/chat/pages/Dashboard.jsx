@@ -1,8 +1,12 @@
-import { useEffect } from 'react'
-import { useSelector } from 'react-redux'
-import { useChat } from '../hook/useChat'
-import { useState } from 'react'
-import style from "../styles/Dashboard.module.scss"
+
+import { useEffect, useState } from "react";
+
+import { useSelector } from "react-redux";
+
+import { useChat } from "../hook/useChat";
+
+import style from "../styles/Dashboard.module.scss";
+
 import {
     Plus,
     Home,
@@ -16,35 +20,132 @@ import {
     ArrowUp,
     Globe,
     Paperclip,
-    Sparkles
+    Sparkles,
+    Trash2
 } from "lucide-react";
+
 
 const Dashboard = () => {
 
+    // Local component state
     const [isOpen, setIsOpen] = useState(false);
     const [question, setQuestion] = useState("");
 
-  const chat = useChat()
 
-  const { user } = useSelector(state => state.auth)
-  console.log(user)
+    // Custom chat hook
+    const {
+        initializeSocketConnection,
+        handleGetChats,
+        handleGetMessages,
+        handleSendMessage,
+        handleNewChat,
+        handleDeleteChat
+    } = useChat();
 
-  useEffect(() => {
 
-    chat.initializeSocketConnection()
+    // Redux state
+    const { user } = useSelector(state => state.auth);
 
-  }, [])
+    const {
+        chats,
+        currentChatId,
+        isLoading,
+        error
+    } = useSelector(state => state.chat);
 
 
-  return (
-    <>
-     <div className={style.dashboard}>
+    // Current chat ke messages
+    const currentChat = currentChatId
+        ? chats[currentChatId]
+        : null;
+
+    const messages = currentChat?.messages || [];
+
+
+    // Sidebar ke liye chats array
+    const chatList = Object.values(chats);
+
+
+    // Component load hone par chats fetch karna
+    useEffect(() => {
+
+        handleGetChats();
+
+        initializeSocketConnection();
+
+    }, []);
+
+
+    // New Thread
+    function handleNewThread() {
+
+        handleNewChat();
+
+        setQuestion("");
+
+        setIsOpen(false);
+    }
+
+
+    // Existing chat select karna
+    async function handleSelectChat(chatId) {
+
+        setQuestion("");
+
+        setIsOpen(false);
+
+        await handleGetMessages(chatId);
+    }
+
+
+    // Message send karna
+    async function handleSubmit(event) {
+
+        event.preventDefault();
+
+        const message = question.trim();
+
+        if (!message || isLoading) {
+            return;
+        }
+
+        const data = await handleSendMessage({
+            message,
+            chatId: currentChatId
+        });
+
+        // Successfully send hone par input clear karna
+        if (data) {
+            setQuestion("");
+        }
+    }
+
+
+    // Enter press karne par message send
+    function handleKeyDown(event) {
+
+        if (event.key === "Enter" && !event.shiftKey) {
+
+            event.preventDefault();
+
+            handleSubmit(event);
+        }
+    }
+
+
+    return (
+
+        <div className={style.dashboard}>
 
             {/* Sidebar */}
 
-            <aside className={`${style.sidebar} ${isOpen ? style.open : ""}`}>
+            <aside
+                className={`${style.sidebar} ${isOpen ? style.open : ""
+                    }`}
+            >
 
                 <div className={style.logoSection}>
+
                     <h2>Perplixity</h2>
 
                     <button
@@ -53,12 +154,23 @@ const Dashboard = () => {
                     >
                         <X size={20} />
                     </button>
+
                 </div>
 
-                <button className={style.newThread}>
+
+                {/* New Thread */}
+
+                <button
+                    className={style.newThread}
+                    onClick={handleNewThread}
+                >
                     <Plus size={19} />
+
                     New Thread
                 </button>
+
+
+                {/* Navigation */}
 
                 <nav className={style.navigation}>
 
@@ -79,30 +191,65 @@ const Dashboard = () => {
 
                 </nav>
 
+
+                {/* Recent Chats */}
+
                 <div className={style.recentSection}>
 
                     <p>RECENT</p>
 
-                    <a href="#">
-                        <MessageSquare size={17} />
-                        React Authentication
-                    </a>
+                    {chatList.length === 0 ? (
 
-                    <a href="#">
-                        <MessageSquare size={17} />
-                        Understanding MongoDB
-                    </a>
+                        <span className={style.emptyChats}>
+                            No recent chats
+                        </span>
 
-                    <a href="#">
-                        <MessageSquare size={17} />
-                        JavaScript Concepts
-                    </a>
+                    ) : (
+
+                        chatList.map(chat => (
+
+                            <div
+                                key={chat._id}
+                                className={`${style.chatItem} ${currentChatId === chat._id
+                                        ? style.selectedChat
+                                        : ""
+                                    }`}
+                            >
+
+                                <button
+                                    className={style.chatTitle}
+                                    onClick={() => handleSelectChat(chat._id)}
+                                >
+                                    <MessageSquare size={17} />
+
+                                    <span>{chat.title || "New Chat"}</span>
+                                </button>
+
+                                <button
+                                    className={style.deleteButton}
+                                    onClick={() => handleDeleteChat(chat._id)}
+                                    title="Delete chat"
+                                >
+                                    <Trash2 size={16} />
+                                </button>
+
+                            </div>
+
+                        ))
+
+                    )}
 
                 </div>
 
+
+                {/* Settings */}
+
                 <button className={style.settings}>
+
                     <Settings size={19} />
+
                     Settings
+
                 </button>
 
             </aside>
@@ -111,6 +258,9 @@ const Dashboard = () => {
             {/* Main Content */}
 
             <main className={style.mainContent}>
+
+
+                {/* Header */}
 
                 <header className={style.header}>
 
@@ -121,93 +271,213 @@ const Dashboard = () => {
                         <Menu size={22} />
                     </button>
 
+
                     <div className={style.profileSection}>
+
                         <span>Pro</span>
 
                         <div className={style.profile}>
-                            U
+                            {user?.username?.charAt(0)?.toUpperCase() || "U"}
                         </div>
+
                     </div>
 
                 </header>
 
 
-                {/* Welcome Section */}
+                {/* Content */}
 
                 <section className={style.content}>
 
-                    <div className={style.welcome}>
 
-                        <Sparkles size={25} />
+                    {/* Welcome Section */}
 
-                        <h1>Where knowledge begins.</h1>
+                    {messages.length === 0 && (
 
-                        <p>
-                            Ask anything. Discover everything.
+                        <div className={style.welcome}>
+
+                            <Sparkles size={25} />
+
+                            <h1>Where knowledge begins.</h1>
+
+                            <p>
+                                Ask anything. Discover everything.
+                            </p>
+
+                        </div>
+
+                    )}
+
+
+                    {/* Messages Section */}
+
+                    {messages.length > 0 && (
+
+                        <div className={style.messagesContainer}>
+
+                            {messages.map((message, index) => (
+
+                                <div
+                                    key={message._id || index}
+
+                                    className={
+                                        message.role === "user"
+                                            ? style.userMessage
+                                            : style.aiMessage
+                                    }
+                                >
+
+                                    {message.role === "ai" && (
+
+                                        <div className={style.aiIcon}>
+                                            <Sparkles size={18} />
+                                        </div>
+
+                                    )}
+
+                                    <div className={style.messageContent}>
+
+                                        <p>{message.content}</p>
+
+                                    </div>
+
+                                </div>
+
+                            ))}
+
+
+                            {/* Loading Indicator */}
+
+                            {isLoading && (
+
+                                <div className={style.aiMessage}>
+
+                                    <div className={style.aiIcon}>
+                                        <Sparkles size={18} />
+                                    </div>
+
+                                    <div className={style.messageContent}>
+                                        <p>Thinking...</p>
+                                    </div>
+
+                                </div>
+
+                            )}
+
+                        </div>
+
+                    )}
+
+
+                    {/* Error Message */}
+
+                    {error && (
+
+                        <p className={style.errorMessage}>
+                            {error}
                         </p>
 
-                    </div>
+                    )}
 
 
                     {/* Search Box */}
 
-                    <div className={style.searchBox}>
+                    <form
+                        className={style.searchBox}
+                        onSubmit={handleSubmit}
+                    >
 
                         <textarea
+
                             placeholder="Ask anything..."
+
                             value={question}
+
                             onChange={(event) =>
                                 setQuestion(event.target.value)
                             }
+
+                            onKeyDown={handleKeyDown}
+
                         />
+
 
                         <div className={style.searchActions}>
 
                             <div className={style.leftActions}>
 
-                                <button>
+                                <button type="button">
                                     <Globe size={17} />
                                     Web
                                 </button>
 
-                                <button>
+                                <button type="button">
                                     <Paperclip size={17} />
                                 </button>
 
                             </div>
 
+
                             <button
+
+                                type="submit"
+
                                 className={style.sendButton}
-                                disabled={!question.trim()}
+
+                                disabled={!question.trim() || isLoading}
+
                             >
+
                                 <ArrowUp size={20} />
+
                             </button>
 
                         </div>
 
-                    </div>
+                    </form>
 
 
                     {/* Suggested Prompts */}
 
-                    <div className={style.suggestions}>
+                    {messages.length === 0 && (
 
-                        <button>
-                            <Search size={16} />
-                            Explain React hooks
-                        </button>
+                        <div className={style.suggestions}>
 
-                        <button>
-                            <Globe size={16} />
-                            Latest technology trends
-                        </button>
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    setQuestion("Explain React hooks")
+                                }
+                            >
+                                <Search size={16} />
+                                Explain React hooks
+                            </button>
 
-                        <button>
-                            <Sparkles size={16} />
-                            Explore AI
-                        </button>
 
-                    </div>
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    setQuestion("Latest technology trends")
+                                }
+                            >
+                                <Globe size={16} />
+                                Latest technology trends
+                            </button>
+
+
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    setQuestion("Explore AI")
+                                }
+                            >
+                                <Sparkles size={16} />
+                                Explore AI
+                            </button>
+
+                        </div>
+
+                    )}
 
                 </section>
 
@@ -215,8 +485,9 @@ const Dashboard = () => {
 
         </div>
 
-    </>
-  )
-}
+    );
 
-export default Dashboard
+};
+
+
+export default Dashboard;
